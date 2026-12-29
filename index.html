@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Предскажи – Проверь – Докажи</title>
+<meta name="claude:search" content="Учебная платформа виртуальных лабораторий по биологии для 8 класса. Ученик сначала планирует опыт и записывает прогноз, затем проводит виртуальный опыт (работа сердца при нагрузке, объём дыхания, вакцинация и эпидемия), строит график и доказывает вывод, получая балл по рубрике. Есть раздел для учителя с планом уроков и рубрикой. Похоже на интерактивную лабораторную тетрадь или симулятор опытов.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1712);--ink:light-dark(#10241b,#e6f2ea);--mut:light-dark(#4d6359,#9fb8ab);--deep:light-dark(#0f4a32,#0f3324);--leaf:light-dark(#2f9e5b,#4cc27c);--sun:#ffcf33;--card:light-dark(#f1f7f2,#13241c);--line:light-dark(#cfe0d5,#28423500);--line2:light-dark(#cfe0d5,#2a4437);--warn:light-dark(#b3261e,#ff8a80);--ok:light-dark(#1e7a46,#6fdc9a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "PT Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,system-ui,sans-serif;line-height:1.08;margin:0 0 .4em}
+h2{font-size:clamp(28px,4vw,40px)}h3{font-size:20px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;border-radius:10px;border:0;padding:0 18px;cursor:pointer;font-weight:700}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:18px;min-height:60px;flex-wrap:wrap}
+.logo{font:800 18px Rubik,sans-serif;display:flex;gap:8px;align-items:center;margin-right:auto}
+.logo i{width:14px;height:14px;border-radius:50%;background:var(--sun);display:inline-block}
+.top nav{display:flex;gap:16px;flex-wrap:wrap}.top a{color:#fff;text-decoration:none;opacity:.9;padding:10px 0}.top a:hover{opacity:1;text-decoration:underline}
+.hero{background:var(--deep);color:#fff;padding:28px 0 34px}
+.hero h1{font-size:clamp(34px,5.6vw,52px);max-width:16ch}
+.hero p{max-width:62ch;margin:0;color:#d7ecdf;font-size:18px}
+.steps{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.steps span{background:#ffffff1f;border-radius:999px;padding:6px 14px;font-weight:700}
+.steps b{color:var(--sun)}
+</style>
+<header class="top"><div class="wrap">
+<div class="logo"><i></i>ВиртЛаб · Биология 8</div>
+<nav><a href="#lab">Лаборатория</a><a href="#teacher">Учителю</a><a href="#about">О проекте</a></nav>
+</div></header>
+<section class="hero"><div class="wrap">
+<h1>Предскажи – Проверь – Докажи</h1>
+<p>Виртуальная лаборатория, где опыт нельзя запустить, пока ты не спланировал его сам. Выбери опыт по темам 8 класса, назови переменные, запиши прогноз, проведи измерения и докажи вывод цифрами.</p>
+<div class="steps"><span><b>1</b> Предскажи</span><span><b>2</b> Проверь</span><span><b>3</b> Докажи</span></div>
+</div></section>
+
+<style>
+#lab{padding:28px 0 40px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button{background:var(--card);color:var(--ink);border:2px solid var(--line2)}
+.tabs button[aria-selected=true]{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.q{font:700 clamp(22px,3vw,30px)/1.15 Rubik,sans-serif;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border-radius:16px;padding:18px}
+.panel h3{display:flex;gap:10px;align-items:center}
+.panel h3 em{font-style:normal;background:var(--deep);color:var(--sun);width:32px;height:32px;border-radius:50%;display:inline-grid;place-items:center;font-size:16px;flex:none}
+.stage{background:light-dark(#e4f2f7,#0d2230);border-radius:16px;overflow:hidden;position:relative}
+.stage svg{display:block;width:100%;height:auto}
+.lock{position:absolute;inset:0;display:grid;place-items:center;background:#0b1712c9;color:#fff;text-align:center;padding:20px;font-weight:700}
+.lock[hidden]{display:none}.lock div{max-width:30ch}.lock b{color:var(--sun);display:block;font:800 22px Rubik,sans-serif;margin-bottom:6px}
+.ctrl{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:14px 0 4px}
+.ctrl label{font-weight:700}#modebox[hidden]{display:none}
+.ctrl input[type=range]{flex:1 1 180px;accent-color:var(--leaf);height:44px}
+.val{font:800 24px Rubik,sans-serif;min-width:5ch}
+.go{background:var(--sun);color:#1b1500}
+.ghost{background:transparent;border:2px solid var(--line2);color:var(--ink)}
+.read{font-size:15px;color:var(--mut)}
+label.f{display:block;font-weight:700;margin:12px 0 4px}
+select,input[type=text],textarea{width:100%;min-height:44px;border:2px solid var(--line2);border-radius:10px;background:var(--bg);padding:8px 10px}
+textarea{min-height:70px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:flex;gap:8px;align-items:center;background:var(--bg);border:2px solid var(--line2);border-radius:999px;padding:6px 12px;min-height:44px;cursor:pointer}
+.chips input{width:18px;height:18px;accent-color:var(--leaf)}
+.hyp{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center}
+.hyp span{font-weight:700;color:var(--leaf)}
+.msg{margin-top:10px;font-weight:700}.msg.bad{color:var(--warn)}.msg.good{color:var(--ok)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line2);padding:6px 8px;text-align:left}
+.chart{width:100%;height:220px;display:block}
+.score{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.big{font:800 48px Rubik,sans-serif;color:var(--leaf)}
+.rub{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:15px}
+.rub b{text-align:right}
+.lie label{border-radius:12px;align-items:flex-start}
+</style>
+<section id="lab"><div class="wrap">
+<div class="tabs" role="tablist" id="tabs"></div>
+<p class="q" id="question"></p>
+<p class="read" id="code" style="margin:-8px 0 16px"></p>
+<div class="grid">
+ <div>
+  <div class="stage" id="stage">
+   <svg id="scene" viewBox="0 0 600 380" aria-label="Виртуальный опыт"></svg>
+   <div class="lock" id="lock"><div><b>Опыт закрыт</b>Сначала заполни шаг 1: переменные и прогноз. Потом нажми «Проверить план».</div></div>
+  </div>
+  <div class="ctrl">
+   <label for="slider" id="slabel"></label>
+   <input type="range" id="slider">
+   <span class="val" id="sval"></span>
+  </div>
+  <div class="ctrl chips" id="modebox" hidden><label><input type="checkbox" id="mode"><span id="modelab"></span></label></div>
+  <div class="ctrl">
+   <button class="go" id="measure" disabled>Измерить</button>
+   <button class="ghost" id="undo" disabled>Отменить последнее</button>
+   <span class="read" id="readout">Каждое значение измерь минимум 2 раза.</span>
+  </div>
+ </div>
+ <div class="panel">
+  <h3><em>1</em>Предскажи</h3>
+  <label class="f" for="indep">Что я меняю? (независимая переменная)</label>
+  <select id="indep"></select>
+  <label class="f" for="dep">Что я измеряю? (зависимая переменная)</label>
+  <select id="dep"></select>
+  <label class="f">Что оставляю одинаковым? (постоянные условия)</label>
+  <div class="chips" id="consts"></div>
+  <label class="f">Мой прогноз</label>
+  <div class="hyp">
+   <span>Если</span><input type="text" id="h1" placeholder="…что я изменю">
+   <span>то</span><input type="text" id="h2" placeholder="…что произойдёт">
+   <span>потому что</span><input type="text" id="h3" placeholder="…почему я так думаю">
+  </div>
+  <div class="ctrl"><button class="go" id="check">Проверить план</button></div>
+  <div class="msg" id="planmsg" aria-live="polite"></div>
+ </div>
+</div>
+</div></section>
+
+<style>
+#results{padding:0 0 44px}
+.grid3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+@media(max-width:900px){.grid3{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="results"><div class="wrap grid3">
+ <div class="panel">
+  <h3><em>2</em>Проверь: мои данные</h3>
+  <svg class="chart" id="chart" aria-label="График результатов"></svg>
+  <p class="read" id="tcap" style="margin:4px 0"></p>
+  <div class="scroll"><table><thead><tr><th id="thx"></th><th>Опыт 1</th><th>Опыт 2</th><th>Опыт 3</th><th>Среднее</th></tr></thead><tbody id="tbody"></tbody></table></div>
+  <p class="read" id="datamsg"></p>
+ </div>
+ <div class="panel">
+  <h3><em>3</em>Докажи</h3>
+  <label class="f" for="claim">Утверждение: что я выяснил?</label>
+  <textarea id="claim" placeholder="Например: чем больше …, тем …"></textarea>
+  <label class="f" for="evid">Данные: какие числа это доказывают?</label>
+  <textarea id="evid" placeholder="Например: при 20% было …, при 80% стало …"></textarea>
+  <div class="ctrl" style="margin-top:6px"><button class="ghost" id="ins">Вставить числа из таблицы</button></div>
+  <label class="f" for="reas">Объяснение: почему так происходит?</label>
+  <textarea id="reas" placeholder="Свяжи с тем, что знаешь о процессе"></textarea>
+  <label class="f" for="match">Мой прогноз…</label>
+  <select id="match"><option value="">— выбери —</option><option>подтвердился</option><option>подтвердился частично</option><option>не подтвердился</option></select>
+  <label class="f">Найди, где модель «врёт»: что в симуляции не так, как в жизни?</label>
+  <div class="chips lie" id="lies"></div>
+  <div class="msg" id="liemsg" aria-live="polite"></div>
+ </div>
+</div></section>
+
+<style>
+#passport{background:var(--deep);color:#fff;padding:36px 0}
+#passport .panel{background:#ffffff14}
+#passport .read{color:#cfe5d8}
+#passport .big{color:var(--sun)}
+.pgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:22px}
+@media(max-width:900px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+.ptext{white-space:pre-wrap;background:#0006;border-radius:12px;padding:14px;font-size:15px;max-height:320px;overflow:auto}
+</style>
+<section id="passport"><div class="wrap">
+<h2>Паспорт исследования</h2>
+<div class="pgrid">
+ <div class="panel">
+  <div class="score"><span class="big" id="total">0/8</span><span class="read">Балл считается автоматически по рубрике. Окончательно оценивает учитель.</span></div>
+  <div class="rub" id="rub"></div>
+ </div>
+ <div class="panel">
+  <div class="ptext" id="ptext"></div>
+  <div class="ctrl"><input type="text" id="pname" placeholder="Фамилия и имя, класс" style="flex:1 1 200px"><button class="go" id="copy">Копировать паспорт</button></div>
+  <p class="read" id="copymsg">Скопируй и отправь учителю или вставь в тетрадь.</p>
+ </div>
+</div>
+</div></section>
+
+<style>
+#teacher{padding:44px 0}
+.lead{max-width:70ch;color:var(--mut)}
+.tgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:22px;margin-top:18px}
+@media(max-width:900px){.tgrid{grid-template-columns:minmax(0,1fr)}}
+.flow{display:grid;gap:8px}
+.flow div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;align-items:start;background:var(--card);border-radius:12px;padding:10px 12px}
+.flow b{color:var(--leaf);font-family:Rubik,sans-serif}
+.flow small{color:var(--mut);display:block}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<section id="teacher"><div class="wrap">
+<h2>Учителю: урок на 45 минут по модели 5E</h2>
+<p class="read">Образец: лабораторная работа «Исследование влияния физических упражнений на работу сердца», цель 8.1.3.11 – исследовать влияние физических упражнений на работу сердца.</p>
+<p class="lead">Один урок в неделю идёт в формате «Предскажи – Проверь – Докажи». Ученики работают в парах: «оператор» управляет симуляцией, «протоколист» записывает данные, роли меняются каждую неделю. Хватит одного устройства на пару или проектора.</p>
+<div class="tgrid">
+ <div>
+  <h3>Ход урока</h3>
+  <div class="flow" id="flow"></div>
+ </div>
+ <div>
+  <h3>План на 8 недель: 8 класс, 2-я четверть</h3>
+  <table class="stack"><thead><tr><th>Неделя</th><th>Тема и цель по программе</th><th>Виртуальная работа</th><th>Мост в реальность</th></tr></thead><tbody id="plan"></tbody></table>
+  <p class="read">Темы, коды целей и лабораторные работы – по долгосрочному плану Типовой учебной программы «Биология» для 7–9 классов (приказ № 399), разделы «Транспорт веществ» и «Дыхание». Три работы уже есть на сайте; для остальных подойдут 3D-модели Mozaik3D.</p>
+ </div>
+</div>
+</div></section>
+
+<style>
+#about{background:var(--card);padding:40px 0 50px}
+.agrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:14px}
+.agrid div{background:var(--bg);border-radius:14px;padding:14px 16px}
+.agrid b{display:block;font-family:Rubik,sans-serif;color:var(--leaf);margin-bottom:4px}
+footer{background:var(--deep);color:#cfe5d8;padding:18px 0;font-size:15px}
+</style>
+<section id="about"><div class="wrap">
+<h2>О проекте</h2>
+<p class="lead">Платформа создана к дипломной работе «Развитие исследовательских навыков учащихся посредством использования виртуальных лабораторий по биологии» (Кызылординский университет имени Коркыт Ата). Опыты соответствуют темам 2-й четверти 8 класса по Типовой учебной программе.</p>
+<div class="agrid">
+ <div><b>Проблема</b>Ученики переписывают готовый ход опыта и вывод, не умеют сами выдвигать гипотезу, планировать опыт и доказывать вывод данными.</div>
+ <div><b>Идея</b>Виртуальный опыт открывается только после плана и прогноза; вывод доказывается числами; ученик ищет ограничения модели.</div>
+ <div><b>Какие навыки тренируются</b>Гипотеза, планирование переменных, обработка данных, вывод по данным, критическая оценка модели.</div>
+ <div><b>Основа</b>Модель 5E (R. Bybee), модель вывода «утверждение – данные – объяснение» (McNeill, Krajcik), зона ближайшего развития (Л.С. Выготский).</div>
+</div>
+</div></section>
+<footer><div class="wrap">Модели в симуляциях упрощённые и учебные: числа близки к реальным закономерностям, но не заменяют настоящий эксперимент.</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const noise=a=>(Math.random()*2-1)*a;
+
+const LABS=[
+ {id:'heart',name:'Работа сердца при нагрузке',code:'Лабораторная работа «Исследование влияния физических упражнений на работу сердца» · 8.1.3.11',q:'Как физическая нагрузка влияет на работу сердца?',
+  x:{label:'Приседания за 1 мин',unit:'раз',min:0,max:40,step:5,start:10},
+  y:{label:'ЧСС сразу после нагрузки',unit:'уд/мин'},
+  mode:'Опыт выполняет тренированный спортсмен',
+  model:(x,m)=>m?58+1.45*x-0.008*x*x:76+1.9*x-0.012*x*x,
+  vars:['Число приседаний за 1 мин','ЧСС сразу после нагрузки','Возраст ученика','Время отдыха перед опытом','Время подсчёта пульса','Положение тела при подсчёте'],indep:0,dep:1,
+  lies:[['В модели у всех одинаковое сердце, а в жизни пульс зависит от возраста, здоровья и даже волнения.',1],['В модели пульс меняется сразу, а в жизни он растёт и восстанавливается постепенно.',1],['При нагрузке сердце бьётся реже, чтобы экономить силы.',0]]},
+ {id:'lungs',name:'Объём дыхания',code:'Лабораторная работа «Исследование жизненного объёма лёгких» · 8.1.4.3',q:'Как меняется минутный объём дыхания в покое и при нагрузке?',
+  x:{label:'Приседания за 1 мин',unit:'раз',min:0,max:40,step:5,start:0},
+  y:{label:'Минутный объём дыхания',unit:'л/мин'},
+  model:x=>6+0.55*x,
+  vars:['Число приседаний за 1 мин','Минутный объём дыхания','Рост ученика','Время отдыха перед опытом','Дыхание через мундштук спирометра','Время измерения (1 мин)'],indep:0,dep:1,
+  lies:[['В модели у всех одинаковые лёгкие, а в жизни объём зависит от роста, пола и тренированности.',1],['В модели весь воздух попадает в спирометр, а в жизни часть выдоха теряется мимо мундштука.',1],['При нагрузке человек дышит реже и поверхностнее.',0]]},
+ {id:'vacc',name:'Вакцинация и эпидемия',code:'Тема «Виды иммунитета, вакцинация» · 8.1.3.6',q:'Как доля вакцинированных в классе влияет на число заболевших?',
+  x:{label:'Доля вакцинированных',unit:'%',min:0,max:100,step:10,start:30},
+  y:{label:'Заболели за месяц (из 30)',unit:'чел.'},
+  model:v=>{const p=v/100;return 30*(1-p)*0.9*Math.max(0,1-p/0.85)**0.8+30*p*0.03},
+  vars:['Доля вакцинированных учеников','Число заболевших за месяц','Число учеников в классе','Заразность инфекции','Время наблюдения','Число заболевших в начале'],indep:0,dep:1,
+  lies:[['В модели все ученики общаются одинаково, а в жизни у каждого свой круг общения.',1],['В модели вакцина у всех срабатывает одинаково, а в жизни иммунитет у людей разный.',1],['Вакцина защищает только привитого и никак не влияет на остальных.',0]]}
+];
+LABS[0].f=(x,m)=>Math.round(LABS[0].model(x,m)+noise(3));
+LABS[1].f=x=>Math.round((LABS[1].model(x)+noise(0.7))*10)/10;
+LABS[2].f=v=>Math.max(0,Math.min(30,Math.round(LABS[2].model(v)+noise(1.5))));
+
+const blank=()=>({indep:'',dep:'',consts:[],h1:'',h2:'',h3:'',ok:false,data:{},data2:{},mode:false,last:[],claim:'',evid:'',reas:'',match:'',lies:[]});
+let S={cur:0,name:'',labs:{}};
+LABS.forEach(l=>S.labs[l.id]=blank());
+const L=()=>LABS[S.cur], D=()=>S.labs[L().id];
+
+$('tabs').innerHTML=LABS.map((l,i)=>`<button role="tab" data-i="${i}">${esc(l.name)}</button>`).join('');
+
+function render(){
+ const l=L(),d=D();
+ document.querySelectorAll('#tabs button').forEach((b,i)=>b.setAttribute('aria-selected',i===S.cur));
+ $('question').textContent=l.q;$('code').textContent=l.code;
+ const opts='<option value="">— выбери —</option>'+l.vars.map((v,i)=>`<option value="${i}">${esc(v)}</option>`).join('');
+ $('indep').innerHTML=opts;$('dep').innerHTML=opts;
+ $('indep').value=d.indep;$('dep').value=d.dep;
+ $('consts').innerHTML=l.vars.map((v,i)=>`<label><input type="checkbox" value="${i}" ${d.consts.includes(String(i))?'checked':''}>${esc(v)}</label>`).join('');
+ ['h1','h2','h3','claim','evid','reas','match'].forEach(k=>$(k).value=d[k]);
+ $('lies').innerHTML=l.lies.map((t,i)=>`<label><input type="checkbox" value="${i}" ${d.lies.includes(String(i))?'checked':''}>${esc(t[0])}</label>`).join('');
+ const s=$('slider');s.min=l.x.min;s.max=l.x.max;s.step=l.x.step;if(!s.dataset.lab||s.dataset.lab!==l.id){s.value=l.x.start;s.dataset.lab=l.id}
+ $('slabel').textContent=l.x.label;$('thx').textContent=`${l.x.label}, ${l.x.unit}`;
+ $('planmsg').textContent=d.ok?'План принят. Опыт открыт.':'';$('planmsg').className='msg good';
+ $('liemsg').textContent='';
+ lockState();sval();modeUI();scene();table();chart();passport();
+}
+function modeUI(){const l=L(),d=D();$('modebox').hidden=!l.mode;if(l.mode){$('modelab').textContent=l.mode;$('mode').checked=!!d.mode}}
+function lockState(){const ok=D().ok;$('lock').hidden=ok;$('measure').disabled=!ok;$('undo').disabled=!ok||!D().last.length}
+function sval(){const l=L();$('sval').textContent=$('slider').value+' '+l.x.unit}
+
+function checkPlan(){
+ const l=L(),d=D(),m=[];
+ if(d.indep!==String(l.indep))m.push('Независимая переменная выбрана неверно: подумай, что ты сам будешь менять ползунком.');
+ if(d.dep!==String(l.dep))m.push('Зависимая переменная неверна: что ты будешь считать или измерять?');
+ const need=l.vars.map((_,i)=>String(i)).filter(i=>i!=l.indep&&i!=l.dep);
+ if(d.consts.some(c=>c==l.indep||c==l.dep))m.push('Переменную, которую меняешь или измеряешь, нельзя держать постоянной.');
+ else if(need.some(c=>!d.consts.includes(c)))m.push('Отметь все условия, которые должны оставаться одинаковыми.');
+ if(d.h1.trim().length<4||d.h2.trim().length<4||d.h3.trim().length<4)m.push('Допиши прогноз полностью: «если…, то…, потому что…».');
+ d.ok=!m.length;
+ $('planmsg').className='msg '+(d.ok?'good':'bad');
+ $('planmsg').innerHTML=d.ok?'План принят. Опыт открыт: проведи измерения минимум при 3 значениях, по 2 раза.':m.map(esc).join('<br>');
+ lockState();passport();save();
+}
+
+function measure(){
+ const l=L(),d=D(),x=+$('slider').value,m=!!(l.mode&&d.mode),store=m?d.data2:d.data,arr=store[x]||(store[x]=[]);
+ if(arr.length>=3){$('readout').textContent='Для этого значения уже 3 повтора. Выбери другое значение.';return}
+ const y=l.f(x,m);arr.push(y);d.last.push([m?1:0,x]);
+ $('readout').textContent=`${m?'Спортсмен. ':''}${l.x.label} ${x} ${l.x.unit}: ${l.y.label} = ${y} ${l.y.unit}`;
+ pulse();table();chart();passport();lockState();save();
+}
+function undo(){const d=D(),e=d.last.pop();if(!e)return;const st=e[0]?d.data2:d.data,x=e[1];st[x]?.pop();if(st[x]&&!st[x].length)delete st[x];table();chart();passport();lockState();save()}
+function rows(m){const d=D(),st=(m===undefined?(L().mode&&d.mode):m)?d.data2:d.data;return Object.keys(st).map(Number).sort((a,b)=>a-b).map(x=>{const a=st[x],mm=a.reduce((s,v)=>s+v,0)/a.length;return{x,a,m:Math.round(mm*10)/10}})}
+function table(){
+ const r=rows(),l=L();
+ $('tcap').textContent=l.mode?(D().mode?'Таблица: тренированный спортсмен':'Таблица: обычный ученик'):'';
+ $('tbody').innerHTML=r.length?r.map(o=>`<tr><td>${o.x}</td>${[0,1,2].map(i=>`<td>${o.a[i]??''}</td>`).join('')}<td><b>${o.m}</b></td></tr>`).join(''):'<tr><td colspan="5">Пока нет измерений.</td></tr>';
+ const r0=rows(false),n=r0.length,rep=r0.filter(o=>o.a.length>=2).length;
+ $('datamsg').textContent=`Значений: ${n} из 3+ нужных, с повтором: ${rep}.`;
+}
+function chart(){
+ const svg=$('chart'),W=svg.clientWidth||500,H=220,l=L(),r=rows(false),r2=l.mode?rows(true):[],p={l:46,r:12,t:12,b:40};
+ let ys=r.concat(r2).flatMap(o=>o.a);
+ let y0=Math.min(0,...ys),y1=Math.max(5,...ys)*1.05;if(y1-y0<5)y1=y0+5;
+ const X=v=>p.l+(v-l.x.min)/(l.x.max-l.x.min)*(W-p.l-p.r),Y=v=>H-p.b-(v-y0)/(y1-y0)*(H-p.t-p.b);
+ const ink=getComputedStyle(document.body).color;
+ let g=`<line x1="${p.l}" y1="${H-p.b}" x2="${W-p.r}" y2="${H-p.b}" stroke="${ink}" opacity=".5"/><line x1="${p.l}" y1="${p.t}" x2="${p.l}" y2="${H-p.b}" stroke="${ink}" opacity=".5"/>`;
+ if(y0<0)g+=`<line x1="${p.l}" x2="${W-p.r}" y1="${Y(0)}" y2="${Y(0)}" stroke="${ink}" stroke-dasharray="4 4" opacity=".4"/>`;
+ for(let v=l.x.min;v<=l.x.max;v+=l.x.step*(l.x.max-l.x.min>20?2:1))g+=`<text x="${X(v)}" y="${H-p.b+16}" font-size="12" text-anchor="middle" fill="${ink}">${v}</text>`;
+ [y0,(y0+y1)/2,y1].forEach(v=>g+=`<text x="${p.l-6}" y="${Y(v)+4}" font-size="12" text-anchor="end" fill="${ink}">${Math.round(v)}</text>`);
+ g+=`<text x="${(W+p.l)/2}" y="${H-4}" font-size="12" text-anchor="middle" fill="${ink}">${esc(l.x.label)}, ${l.x.unit}</text>`;
+ if(r.length>1)g+=`<polyline fill="none" stroke="var(--leaf)" stroke-width="3" points="${r.map(o=>X(o.x)+','+Y(o.m)).join(' ')}"/>`;
+ r.forEach(o=>{o.a.forEach(v=>g+=`<circle cx="${X(o.x)}" cy="${Y(v)}" r="4" fill="var(--leaf)" opacity=".45"/>`);g+=`<circle cx="${X(o.x)}" cy="${Y(o.m)}" r="6" fill="var(--sun)" stroke="${ink}"/>`});
+ if(r2.length){if(r2.length>1)g+=`<polyline fill="none" stroke="#e53935" stroke-width="3" stroke-dasharray="6 4" points="${r2.map(o=>X(o.x)+','+Y(o.m)).join(' ')}"/>`;r2.forEach(o=>g+=`<rect x="${X(o.x)-5}" y="${Y(o.m)-5}" width="10" height="10" fill="#e53935"/>`);
+  g+=`<text x="${p.l+8}" y="${H-p.b-8}" font-size="12" fill="${ink}">● обычный ученик   ■ спортсмен</text>`}
+ if(!r.length&&!r2.length)g+=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="${ink}" opacity=".6">Здесь появится график</text>`;
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g;
+}
+const ro=new ResizeObserver(()=>chart());ro.observe($('chart'));
+
+/* scenes */
+let anim=null;
+function scene(){
+ cancelAnimationFrame(anim);
+ const l=L(),id=l.id,x=+$('slider').value,s=$('scene'),d=D(),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ if(id==='heart'){
+  const m=!!d.mode,bpm=Math.round(l.model(x,m));
+  s.innerHTML=`<g transform="translate(150 175)"><g id="hrt"><path d="M0 40 C-70 -10 -60 -80 0 -45 C60 -80 70 -10 0 40 Z" fill="#d32f2f" stroke="#7f1d1d" stroke-width="3"/>
+  <path d="M-10 -52 C-12 -75 -2 -88 12 -92" stroke="#b71c1c" stroke-width="10" fill="none" stroke-linecap="round"/></g></g>
+  <text x="150" y="265" font-size="15" text-anchor="middle" fill="currentColor">${m?'тренированный спортсмен':'обычный ученик 8 класса'}</text>
+  <rect x="290" y="60" width="280" height="150" rx="12" fill="#0b1f17"/><polyline id="ecg" fill="none" stroke="#4cc27c" stroke-width="3" points=""/>
+  <text x="430" y="250" font-size="30" font-weight="800" text-anchor="middle" fill="currentColor">${bpm} уд/мин</text>
+  <text x="430" y="278" font-size="14" text-anchor="middle" fill="currentColor">ожидаемый пульс сразу после нагрузки</text>
+  <g transform="translate(70 300)">${Array.from({length:Math.round(x/5)},(_,i)=>`<circle cx="${i*24}" cy="20" r="8" fill="#2f9e5b"/>`).join('')}</g>
+  <text x="70" y="358" font-size="13" fill="currentColor">${x?x+' приседаний (кружок = 5)':'покой, без нагрузки'}</text>`;
+  const ecg=$('ecg'),hrt=$('hrt'),per=60000/bpm,t0=performance.now();
+  const draw=now=>{const pts=[];for(let i=0;i<=135;i++){const tt=(((now-t0)-(135-i)*14)%per+per)%per/per;let y=135;if(tt>.10&&tt<.14)y=135-(tt-.10)*900;else if(tt>=.14&&tt<.18)y=99+(tt-.14)*2100;else if(tt>=.18&&tt<.21)y=183-(tt-.18)*1600;else if(tt>.35&&tt<.45)y=135-Math.sin((tt-.35)/.1*Math.PI)*12;pts.push((295+i*2)+','+y.toFixed(1))}ecg.setAttribute('points',pts.join(' '));
+   const ph=((now-t0)%per)/per;hrt.setAttribute('transform',`scale(${ph<.15?1+.08*Math.sin(ph/.15*Math.PI):1})`);if(!calm)anim=requestAnimationFrame(draw)};
+  draw(performance.now());
+ } else if(id==='lungs'){
+  const v=l.model(x),rate=Math.round(14+x*0.35),tv=(v/rate).toFixed(2);
+  s.innerHTML=`<g transform="translate(170 180)"><rect x="-8" y="-120" width="16" height="62" rx="6" fill="#90a4ae"/>
+  <g id="lg"><path d="M-12 -60 C-70 -60 -95 20 -80 80 C-60 95 -20 90 -12 60 Z" fill="#f48fb1" stroke="#ad1457" stroke-width="3"/>
+  <path d="M12 -60 C70 -60 95 20 80 80 C60 95 20 90 12 60 Z" fill="#f48fb1" stroke="#ad1457" stroke-width="3"/></g>
+  <path id="dia" d="M-100 105 Q0 75 100 105" stroke="#6d4c41" stroke-width="6" fill="none"/></g>
+  <text x="170" y="330" font-size="14" text-anchor="middle" fill="currentColor">лёгкие и диафрагма</text>
+  <rect x="330" y="70" width="230" height="200" rx="14" fill="#0b1f17"/>
+  <text x="445" y="108" font-size="15" text-anchor="middle" fill="#cfe5d8">виртуальный спирометр</text>
+  <text x="445" y="158" font-size="34" font-weight="800" text-anchor="middle" fill="#ffcf33">${v.toFixed(1)} л/мин</text>
+  <text x="445" y="193" font-size="14" text-anchor="middle" fill="#cfe5d8">частота дыхания ≈ ${rate} в мин</text>
+  <text x="445" y="216" font-size="14" text-anchor="middle" fill="#cfe5d8">дыхательный объём ≈ ${tv} л</text>
+  <text x="445" y="248" font-size="13" text-anchor="middle" fill="#cfe5d8">МОД = объём вдоха × частота</text>
+  <text x="445" y="310" font-size="15" text-anchor="middle" fill="currentColor">${x?x+' приседаний за 1 мин':'состояние покоя'}</text>`;
+  const lg=$('lg'),dia=$('dia'),per=60000/rate,amp=.04+tv*.12,t0=performance.now();
+  const draw=now=>{const ph=Math.sin(((now-t0)%per)/per*2*Math.PI);lg.setAttribute('transform',`scale(${1+amp*(ph+1)/2})`);dia.setAttribute('d',`M-100 ${105+ph*6} Q0 ${75+ph*22} 100 ${105+ph*6}`);if(!calm)anim=requestAnimationFrame(draw)};
+  draw(performance.now());
+ } else {
+  const sick=Math.round(l.model(x)),vac=Math.round(30*x/100);
+  const kids=Array.from({length:30},(_,i)=>i),order=kids.map(i=>(i*17)%30),isV=i=>order.indexOf(i)<vac;
+  const unv=kids.filter(i=>!isV(i)),vv=kids.filter(isV),ill=new Set();
+  unv.slice(0,Math.min(sick,unv.length)).forEach(i=>ill.add(i));vv.slice(0,Math.max(0,sick-ill.size)).forEach(i=>ill.add(i));
+  s.innerHTML=`${kids.map(i=>{const cx=84+(i%10)*48,cy=60+Math.floor(i/10)*78,c=ill.has(i)?'#e53935':isV(i)?'#1e88e5':'#43a047';
+   return `<g><circle cx="${cx}" cy="${cy}" r="15" fill="${c}"/><rect x="${cx-13}" y="${cy+17}" width="26" height="22" rx="8" fill="${c}"/>${isV(i)?`<path d="M${cx+9} ${cy-22} l8 4 v6 c0 6 -4 9 -8 11 c-4 -2 -8 -5 -8 -11 v-6 z" fill="#ffcf33" stroke="#7a5c00"/>`:''}</g>`}).join('')}
+  <g font-size="14" fill="currentColor"><circle cx="84" cy="300" r="8" fill="#1e88e5"/><text x="98" y="305">привит (${vac})</text>
+  <circle cx="240" cy="300" r="8" fill="#e53935"/><text x="254" y="305">заболел (≈${sick})</text>
+  <circle cx="400" cy="300" r="8" fill="#43a047"/><text x="414" y="305">здоров</text>
+  <text x="84" y="345">класс из 30 учеников; в начале заболел 1 человек</text></g>`;
+ }
+}
+function pulse(){const st=$('stage');st.animate?.([{boxShadow:'0 0 0 0 #ffcf33'},{boxShadow:'0 0 0 8px #ffcf3300'}],{duration:500})}
+
+/* passport */
+function score(){
+ const l=L(),d=D(),r=rows(false),num=/\d/;
+ const hyp=(d.h1.trim().length>=4&&d.h2.trim().length>=4)?(d.h3.trim().length>=4?2:1):0;
+ let plan=0;const need=l.vars.map((_,i)=>String(i)).filter(i=>i!=l.indep&&i!=l.dep);
+ const vOK=d.indep===String(l.indep)&&d.dep===String(l.dep),cOK=need.every(c=>d.consts.includes(c))&&!d.consts.some(c=>c==l.indep||c==l.dep);
+ plan=vOK&&cOK?2:(vOK||cOK)?1:0;
+ const data=r.length>=3&&r.filter(o=>o.a.length>=2).length>=3?2:r.length>=2?1:0;
+ const trueLies=l.lies.map((t,i)=>t[1]?String(i):null).filter(Boolean);
+ const lieOK=d.lies.length&&d.lies.every(i=>trueLies.includes(i));
+ const concl=(d.claim.trim().length>5&&num.test(d.evid)&&d.reas.trim().length>5&&d.match&&lieOK)?2:(d.claim.trim().length>5?1:0);
+ return {hyp,plan,data,concl,t:hyp+plan+data+concl};
+}
+function passport(){
+ const l=L(),d=D(),s=score(),r=rows(false),r2=l.mode?rows(true):[];
+ $('total').textContent=s.t+'/8';
+ $('rub').innerHTML=[['Гипотеза «если – то – потому что»',s.hyp],['Планирование переменных',s.plan],['Данные: 3+ значения с повторами',s.data],['Вывод по данным и ограничение модели',s.concl]].map(([a,b])=>`<span>${a}</span><b>${b}/2</b>`).join('');
+ const v=i=>i===''?'—':l.vars[+i];
+ const lies=d.lies.map(i=>'• '+l.lies[+i][0]).join('\n')||'—';
+ $('ptext').textContent=`ПАСПОРТ ИССЛЕДОВАНИЯ
+Ученик: ${S.name||'—'}
+Опыт: ${l.name}
+По программе: ${l.code}
+Вопрос: ${l.q}
+
+1. ПРЕДСКАЖИ
+Меняю: ${v(d.indep)}
+Измеряю: ${v(d.dep)}
+Постоянные условия: ${d.consts.map(v).join(', ')||'—'}
+Прогноз: Если ${d.h1||'…'}, то ${d.h2||'…'}, потому что ${d.h3||'…'}.
+
+2. ПРОВЕРЬ (${l.x.label}, ${l.x.unit} → ${l.y.label}, ${l.y.unit})
+${l.mode?'Обычный ученик:\n':''}${r.map(o=>`${o.x}: ${o.a.join('; ')} → среднее ${o.m}`).join('\n')||'—'}${l.mode&&r2.length?'\nТренированный спортсмен:\n'+r2.map(o=>`${o.x}: ${o.a.join('; ')} → среднее ${o.m}`).join('\n'):''}
+
+3. ДОКАЖИ
+Утверждение: ${d.claim||'—'}
+Данные: ${d.evid||'—'}
+Объяснение: ${d.reas||'—'}
+Прогноз ${d.match||'—'}.
+Ограничения модели:
+${lies}
+
+Балл по рубрике: ${s.t}/8`;
+}
+
+/* events */
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.cur=+b.dataset.i;render();save()});
+$('indep').addEventListener('change',e=>{D().indep=e.target.value;D().ok=false;lockState();passport();save()});
+$('dep').addEventListener('change',e=>{D().dep=e.target.value;D().ok=false;lockState();passport();save()});
+$('consts').addEventListener('change',()=>{D().consts=[...document.querySelectorAll('#consts input:checked')].map(i=>i.value);D().ok=false;lockState();passport();save()});
+['h1','h2','h3','claim','evid','reas','match'].forEach(k=>$(k).addEventListener('input',e=>{D()[k]=e.target.value;passport();save()}));
+$('match').addEventListener('change',e=>{D().match=e.target.value;passport();save()});
+$('lies').addEventListener('change',()=>{
+ const l=L(),d=D();d.lies=[...document.querySelectorAll('#lies input:checked')].map(i=>i.value);
+ const bad=d.lies.filter(i=>!l.lies[+i][1]);
+ $('liemsg').className='msg '+(bad.length?'bad':'good');
+ $('liemsg').textContent=bad.length?'Одно из выбранных утверждений – не ограничение модели, а ошибка в знаниях. Перечитай его.':d.lies.length?'Верно: это настоящие ограничения модели.':'';
+ passport();save()});
+$('pname').addEventListener('input',e=>{S.name=e.target.value;passport();save()});
+$('slider').addEventListener('input',()=>{sval();scene()});
+$('mode').addEventListener('change',e=>{D().mode=e.target.checked;scene();table();chart();passport();save()});
+$('check').addEventListener('click',checkPlan);
+$('measure').addEventListener('click',measure);
+$('undo').addEventListener('click',undo);
+$('ins').addEventListener('click',()=>{
+ const l=L(),r=rows(false);if(r.length<2){$('evid').focus();return}
+ const a=r[0],b=r[r.length-1];
+ const t=`При ${a.x} ${l.x.unit} – в среднем ${a.m} ${l.y.unit}, при ${b.x} ${l.x.unit} – ${b.m} ${l.y.unit}.`;
+ D().evid=(D().evid?D().evid+' ':'')+t;$('evid').value=D().evid;passport();save()});
+$('copy').addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText($('ptext').textContent);$('copymsg').textContent='Паспорт скопирован. Вставь его в сообщение учителю.'}
+ catch(e){$('copymsg').textContent='Не удалось скопировать автоматически: выдели текст паспорта и скопируй вручную.'}});
+
+/* teacher */
+const FLOW=[['Вовлечение','5 мин','4 картинки (бегун, сердце, пульсометр, лестница) и вопрос: «Почему после бега по лестнице сердце "стучит" сильнее?» Пары выдвигают 2–3 версии.'],
+ ['Предскажи','7 мин','Ученики выбирают переменные (приседания → ЧСС) и пишут прогноз. Учитель проверяет план – только после этого открывается опыт.'],
+ ['Проверь','12 мин','0, 10, 20 и 30 приседаний по 2 повтора; таблица и график строятся сами. Затем пары считают свой реальный пульс после 20 приседаний.'],
+ ['Докажи','10 мин','Вывод «утверждение – данные – объяснение», сравнение с прогнозом и реальным пульсом, поиск ограничений модели. 2–3 пары защищают вывод.'],
+ ['Углубление','6 мин','«Почему у спортсмена пульс ниже?» – включить режим «тренированный спортсмен» и сравнить два графика.'],
+ ['Оценивание','5 мин','Самооценка по рубрике (8 баллов), лист выхода. Учитель смотрит скопированные паспорта.']];
+$('flow').innerHTML=FLOW.map(f=>`<div><b>${f[0]}<small>${f[1]}</small></b><span>${f[2]}</span></div>`).join('');
+const PLAN=[['1','Состав и функции крови · 8.1.3.1','Виртуальная центрифуга','Бланк анализа крови'],
+ ['2','ЛР «Исследование форменных элементов крови различных организмов» · 8.1.3.2','Виртуальный микроскоп','Готовые микропрепараты'],
+ ['3','Иммунитет · 8.1.3.3, 8.1.3.4','Симуляция фагоцитоза','—'],
+ ['4','Виды иммунитета, вакцинация · 8.1.3.6','На сайте: «Вакцинация и эпидемия»','—'],
+ ['5','Группы крови, резус-фактор · 8.1.3.7','Виртуальное определение группы крови','—'],
+ ['6','ЛР «Исследование влияния физических упражнений на работу сердца» · 8.1.3.11','На сайте: «Работа сердца при нагрузке»','Пульс после 20 приседаний'],
+ ['7','Механизм вдоха и выдоха · 8.1.4.2','Модель Дондерса','Модель из бутылки и шариков'],
+ ['8','ЛР «Исследование жизненного объёма лёгких» · 8.1.4.3','На сайте: «Объём дыхания»; защита паспорта','Объём выдоха в воздушный шарик']];
+$('plan').innerHTML=PLAN.map(p=>`<tr><td>${p[0]}</td><td>${esc(p[1])}</td><td>${esc(p[2])}</td><td>${esc(p[3])}</td></tr>`).join('');
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document.body,{childList:true,subtree:true});
+for(const c of document.querySelectorAll('.stack td')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}
+
+/* state */
+function save(){try{localStorage.setItem('ppd-lab-8',JSON.stringify(S))}catch(e){}}
+function start(data){
+ let st=data&&data.labs?data:null;
+ if(!st){try{st=JSON.parse(localStorage.getItem('ppd-lab-8')||'null')}catch(e){}}
+ if(st&&st.labs){S.cur=st.cur||0;S.name=st.name||'';LABS.forEach(l=>{if(st.labs[l.id])S.labs[l.id]=Object.assign(blank(),st.labs[l.id])})}
+ $('pname').value=S.name;render();sval();
+}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
